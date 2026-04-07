@@ -1,0 +1,34 @@
+{
+  "manifest_version": "1.0.0",
+  "task_id": "f9e8d7c6-b5a4-3210-fedc-ba0987654321",
+  "producer_id": "rPT1Sjq2YGrBMTttX4GZHjKu9dyfzbpAYe",
+  "submitted_at": "2026-04-07T09:15:00Z",
+  "title": "Deploy Live Dashboard With Health Surface",
+  "evidence": [
+    {
+      "type": "url",
+      "label": "Public dashboard deployment",
+      "verification_step": "Submit URL to live dashboard accessible without login",
+      "url": {
+        "url": "https://sendoeth.com/audit.html",
+        "requires_auth": false,
+        "captured_at": "2026-04-07T09:10:00Z",
+        "expected_content": "Six-panel audit dashboard with 60-second auto-refresh showing regime status, signal counts, and proof surface metrics"
+      }
+    },
+    {
+      "type": "url",
+      "label": "Internal monitoring endpoint",
+      "verification_step": "Confirm health check endpoint responds",
+      "url": {
+        "url": "https://internal.example.com/health",
+        "requires_auth": true,
+        "captured_at": "2026-04-07T09:12:00Z",
+        "content_hash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "expected_content": "JSON health check response with uptime, last_signal_at, and error_count fields"
+      }
+    }
+  ],
+  "gate_expectation": "MANUAL_REVIEW",
+  "notes": "Second URL requires authentication, triggering auth_free advisory gate. A human reviewer must verify the internal health endpoint manually."
+}

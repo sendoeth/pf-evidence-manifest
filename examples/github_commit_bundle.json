@@ -1,0 +1,41 @@
+{
+  "manifest_version": "1.0.0",
+  "task_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+  "producer_id": "rfLJ4ZRnqmGFLAcMvCD56nKGbjpdTJmMqo",
+  "submitted_at": "2026-04-07T14:30:00Z",
+  "title": "Publish Canonical Signal Schema as Network Standard",
+  "evidence": [
+    {
+      "type": "github_commit",
+      "label": "Schema definition and validator implementation",
+      "verification_step": "Submit public URL to repo containing machine-readable schema",
+      "github_commit": {
+        "repo_url": "https://github.com/sendoeth/pf-signal-schema",
+        "commit_hash": "a3f7c2e1b4d6890123456789abcdef0123456789",
+        "branch": "main",
+        "files_changed": [
+          "signal_schema.json",
+          "validate_signal.py",
+          "tests/test_signal_schema.py"
+        ],
+        "message": "Add canonical signal schema v1.0.0 with validator and 92 tests"
+      }
+    },
+    {
+      "type": "github_commit",
+      "label": "README with field definitions and conformance levels",
+      "verification_step": "Include README defining required fields and conformance expectations",
+      "github_commit": {
+        "repo_url": "https://github.com/sendoeth/pf-signal-schema",
+        "commit_hash": "b4e8d3f2c5a7901234567890bcdef01234567890",
+        "branch": "main",
+        "files_changed": [
+          "README.md"
+        ],
+        "message": "Document schema fields, 3 conformance levels, and versioning policy"
+      }
+    }
+  ],
+  "gate_expectation": "PASS",
+  "notes": "Both commits are on a public repo. No authentication required. All evidence is commit-based with valid hashes."
+}

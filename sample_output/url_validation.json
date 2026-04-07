@@ -1,0 +1,54 @@
+{
+  "task_id": "f9e8d7c6-b5a4-3210-fedc-ba0987654321",
+  "verdict": "MANUAL_REVIEW",
+  "gates": [
+    {
+      "gate_id": "schema_valid",
+      "passed": true,
+      "outcome": "PASS",
+      "errors": []
+    },
+    {
+      "gate_id": "evidence_present",
+      "passed": true,
+      "outcome": "PASS",
+      "errors": []
+    },
+    {
+      "gate_id": "content_integrity",
+      "passed": true,
+      "outcome": "PASS",
+      "errors": []
+    },
+    {
+      "gate_id": "timestamp_freshness",
+      "passed": true,
+      "outcome": "PASS",
+      "errors": []
+    },
+    {
+      "gate_id": "auth_free",
+      "passed": false,
+      "outcome": "MANUAL_REVIEW",
+      "errors": [
+        {
+          "gate_id": "auth_free",
+          "severity": "warning",
+          "message": "URL evidence requires authentication \u2014 cannot be verified automatically",
+          "path": ".evidence[1].url.requires_auth"
+        }
+      ]
+    },
+    {
+      "gate_id": "type_coverage",
+      "passed": true,
+      "outcome": "PASS",
+      "errors": []
+    }
+  ],
+  "gates_passed": 5,
+  "gates_total": 6,
+  "bundle_file": "examples/url_bundle.json",
+  "gate_expectation": "MANUAL_REVIEW",
+  "expectation_match": true
+}

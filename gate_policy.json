@@ -1,0 +1,68 @@
+{
+  "policy_version": "1.0.0",
+  "description": "Gate policy for evidence manifest validation. Each gate has a severity (required or advisory) and a failure outcome. The final verdict is computed deterministically from gate results.",
+  "gates": [
+    {
+      "id": "schema_valid",
+      "description": "Bundle conforms to evidence_manifest_schema.json",
+      "severity": "required",
+      "failure_outcome": "FAIL",
+      "details": "Checks all required fields present, correct types, valid formats (semver, ISO 8601, SHA-256 prefix, hex commit hashes, URI patterns), and type-specific sub-objects match declared evidence type."
+    },
+    {
+      "id": "evidence_present",
+      "description": "Evidence array contains at least one item",
+      "severity": "required",
+      "failure_outcome": "FAIL",
+      "details": "An empty evidence array means nothing to review. This gate catches bundles that pass schema validation via minItems but provides a clear diagnostic."
+    },
+    {
+      "id": "content_integrity",
+      "description": "All declared content_hash values are verifiable",
+      "severity": "required",
+      "failure_outcome": "FAIL",
+      "details": "For code evidence, computes SHA-256 of the content field and compares against declared content_hash. For screenshot and url evidence, checks that content_hash field is present and well-formed. Hash mismatch indicates tampering or copy error."
+    },
+    {
+      "id": "timestamp_freshness",
+      "description": "Submission timestamp is recent (within staleness window)",
+      "severity": "advisory",
+      "failure_outcome": "MANUAL_REVIEW",
+      "details": "Checks that submitted_at is not more than 7 days old. Stale submissions may indicate recycled evidence. Configurable via staleness_days parameter.",
+      "default_staleness_days": 7
+    },
+    {
+      "id": "auth_free",
+      "description": "No evidence items require authentication to verify",
+      "severity": "advisory",
+      "failure_outcome": "MANUAL_REVIEW",
+      "details": "URL evidence with requires_auth=true cannot be verified automatically. Triggers manual review so a human reviewer can confirm access."
+    },
+    {
+      "id": "type_coverage",
+      "description": "Evidence spans at least the declared verification steps",
+      "severity": "advisory",
+      "failure_outcome": "MANUAL_REVIEW",
+      "details": "Checks that each unique verification_step in the evidence array has at least one evidence item. Warns if a single verification step is supported by only one evidence type."
+    }
+  ],
+  "verdict_logic": {
+    "PASS": "All required gates pass AND zero advisory gates triggered MANUAL_REVIEW.",
+    "MANUAL_REVIEW": "All required gates pass AND at least one advisory gate triggered MANUAL_REVIEW.",
+    "FAIL": "Any required gate fails. Remaining gates may still be evaluated for diagnostic completeness."
+  },
+  "strictness_levels": {
+    "strict": {
+      "description": "Advisory gates promoted to required. Any MANUAL_REVIEW becomes FAIL.",
+      "promote_advisory_to_required": true
+    },
+    "standard": {
+      "description": "Default behavior. Required gates must pass, advisory gates produce MANUAL_REVIEW.",
+      "promote_advisory_to_required": false
+    },
+    "lenient": {
+      "description": "Advisory gates suppressed. Only required gates evaluated.",
+      "suppress_advisory": true
+    }
+  }
+}

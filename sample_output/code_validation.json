@@ -1,0 +1,60 @@
+{
+  "task_id": "deadbeef-cafe-babe-feed-face12345678",
+  "verdict": "FAIL",
+  "gates": [
+    {
+      "gate_id": "schema_valid",
+      "passed": true,
+      "outcome": "PASS",
+      "errors": []
+    },
+    {
+      "gate_id": "evidence_present",
+      "passed": true,
+      "outcome": "PASS",
+      "errors": []
+    },
+    {
+      "gate_id": "content_integrity",
+      "passed": false,
+      "outcome": "FAIL",
+      "errors": [
+        {
+          "gate_id": "content_integrity",
+          "severity": "error",
+          "message": "Hash mismatch: declared sha256:0000000000000000000000000000000000000000000000000000000000000000, computed sha256:bbe6102255e1659ac791f0212ba8673e946c157200d12ba9cbb1cd0a81f8e56c",
+          "path": ".evidence[0].code.content_hash"
+        },
+        {
+          "gate_id": "content_integrity",
+          "severity": "error",
+          "message": "Hash mismatch: declared sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, computed sha256:242ba39a55c95ebf2f4b5146f1c5072d0c2d62f65aa7b59f02bb1ba810aa7868",
+          "path": ".evidence[1].code.content_hash"
+        }
+      ]
+    },
+    {
+      "gate_id": "timestamp_freshness",
+      "passed": true,
+      "outcome": "PASS",
+      "errors": []
+    },
+    {
+      "gate_id": "auth_free",
+      "passed": true,
+      "outcome": "PASS",
+      "errors": []
+    },
+    {
+      "gate_id": "type_coverage",
+      "passed": true,
+      "outcome": "PASS",
+      "errors": []
+    }
+  ],
+  "gates_passed": 5,
+  "gates_total": 6,
+  "bundle_file": "examples/code_bundle.json",
+  "gate_expectation": "FAIL",
+  "expectation_match": true
+}

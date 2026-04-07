@@ -1,0 +1,47 @@
+{
+  "task_id": "12345678-abcd-ef01-2345-678901234567",
+  "verdict": "PASS",
+  "gates": [
+    {
+      "gate_id": "schema_valid",
+      "passed": true,
+      "outcome": "PASS",
+      "errors": []
+    },
+    {
+      "gate_id": "evidence_present",
+      "passed": true,
+      "outcome": "PASS",
+      "errors": []
+    },
+    {
+      "gate_id": "content_integrity",
+      "passed": true,
+      "outcome": "PASS",
+      "errors": []
+    },
+    {
+      "gate_id": "timestamp_freshness",
+      "passed": true,
+      "outcome": "PASS",
+      "errors": []
+    },
+    {
+      "gate_id": "auth_free",
+      "passed": true,
+      "outcome": "PASS",
+      "errors": []
+    },
+    {
+      "gate_id": "type_coverage",
+      "passed": true,
+      "outcome": "PASS",
+      "errors": []
+    }
+  ],
+  "gates_passed": 6,
+  "gates_total": 6,
+  "bundle_file": "examples/screenshot_bundle.json",
+  "gate_expectation": "PASS",
+  "expectation_match": true
+}
